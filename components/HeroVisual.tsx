@@ -332,29 +332,53 @@ function HeroScene() {
       satellites.push(s);
     });
 
-    /* Animation loop */
+        /* Animation loop: only runs while the globe is on screen and the tab is visible. */
     let frameId = 0;
-    const start = performance.now();
+    let running = false;
+    let elapsed = 0;               // seconds of animation actually played
+    let last = performance.now();
+    let onScreen = true;
+
     const animate = () => {
-      const t = (performance.now() - start) / 1000;
-      earth.rotation.y = t * 0.13;
+      const now = performance.now();
+      elapsed += (now - last) / 1000;
+      last = now;
+      const t = elapsed;
+
+          earth.rotation.y = t * 0.13;
+
+      for (const s of satellites) {
+        const a = t * s.omega + s.phase;
+        s.sprite.position.set(Math.cos(a) * s.radius, 0, Math.sin(a) * s.radius);
+      }
+
       // Only the glow follows the "sun"; the globe's own lighting stays fixed.
       const sun = SUN_START + t * SUN_SPEED;
       atmMaterial.uniforms.uLightDir.value.set(Math.sin(sun) * 5, 1.5, Math.cos(sun) * 5).normalize();
 
-      for (const s of satellites) {
-        const a = t * s.omega + s.phase;
-        s.sprite.position.set(
-          Math.cos(a) * s.radius,
-          0,
-          Math.sin(a) * s.radius,
-        );
-      }
-
       renderer.render(scene, camera);
       frameId = requestAnimationFrame(animate);
     };
-    animate();
+
+    const play = () => {
+      if (running) return;
+      running = true;
+      last = performance.now(); // so it carries on smoothly instead of jumping ahead
+      frameId = requestAnimationFrame(animate);
+    };
+    const pause = () => {
+      running = false;
+      cancelAnimationFrame(frameId);
+    };
+    const updatePlayback = () => (onScreen && !document.hidden ? play() : pause());
+
+    const visibilityObserver = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      updatePlayback();
+    });
+    visibilityObserver.observe(container);
+    document.addEventListener("visibilitychange", updatePlayback);
+    updatePlayback();
 
     requestAnimationFrame(() => {
       renderer.domElement.style.opacity = "1";
@@ -368,7 +392,9 @@ function HeroScene() {
     window.addEventListener("resize", onResize);
 
     return () => {
-      cancelAnimationFrame(frameId);
+            pause();
+      visibilityObserver.disconnect();
+      document.removeEventListener("visibilitychange", updatePlayback);
       window.removeEventListener("resize", onResize);
       earthGeometry.dispose();
       earthMaterial.dispose();

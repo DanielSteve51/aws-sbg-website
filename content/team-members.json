@@ -14,11 +14,11 @@
       "id": "kaavya",
       "name": "Kaavya",
       "role": "Vice President",
-      "bio": "Software Engineering student specialising in distributed systems. AWS Developer Associate certified. Building developer tooling at a Melbourne startup.",
+      "bio": "Computer Science student, AWS Student Builder Group Leader. Co-founded the club as Vice President",
       "certifications": ["DVA", "CCP"],
       "initials": "KA",
       "rgb": "59,130,246",
-      "image": "/team-pics/Kavya.jpeg"
+      "image": "/team-pics/Kaavya.jpeg"
     },
     {
       "id": "suri",
@@ -44,11 +44,11 @@
       "id": "bhairavi",
       "name": "Bhairavi",
       "role": "Treasurer",
-      "bio": "TBD",
+      "bio": "Master of IT student with industry experience in Java, Spring Boot, Zscaler and Palo Alto firewalls. Serves as Club Treasurer, overseeing financial management and budgeting.",
       "certifications": ["TBD"],
       "initials": "B",
       "rgb": "16,185,129",
-      "image": "/team-pics/Placeholder.PNG"
+      "image": "/team-pics/Bhairavi.jpg"
     },
     {
       "id": "krithika",
@@ -58,7 +58,7 @@
       "certifications": [""],
       "initials": "KG",
       "rgb": "16,185,129",
-      "image": "/team-pics/Placeholder.PNG"
+      "image": "/team-pics/Placeholder.png"
     },
     {
       "id": "daniel",
@@ -68,7 +68,7 @@
       "certifications": ["CCP"],
       "initials": "SS",
       "rgb": "120, 189, 242",
-      "image": "/team-pics/Daniel.PNG"
+      "image": "/team-pics/Daniel.png"
     },
     {
       "id": "prajwal",
@@ -78,7 +78,7 @@
       "certifications": [""],
       "initials": "PG",
       "rgb": "120, 189, 242",
-      "image": "/team-pics/Placeholder.PNG"
+      "image": "/team-pics/Placeholder.png"
     },
     {
       "id": "shevy",
